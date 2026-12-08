@@ -1,0 +1,88 @@
+{%- comment -%}
+  Foil Fam shop: the homepage's #shop section.
+  Shows the products in the collection picked in the theme editor as brand cards (cream card,
+  petal border, Monley title, Poiret One price, pill button). "Add to cart" posts straight to
+  the cart, so it works without JavaScript. Products with options link to their page instead.
+  When "Show coming-soon box" is on, or the collection has no products, it shows the
+  coming-soon box instead (same look as the original ff-coming-soon section).
+{%- endcomment -%}
+{%- liquid
+  assign collection = section.settings.collection
+  assign show_products = true
+  if section.settings.coming_soon or collection == blank or collection.products_count == 0
+    assign show_products = false
+  endif
+-%}
+<section id="shop" class="ff shop{% unless show_products %} shop-soon{% endunless %}">
+  <div class="wrap">
+    {%- if show_products -%}
+      <div class="section-head center">
+        {%- if section.settings.eyebrow != blank -%}<span class="script">{{ section.settings.eyebrow | escape }}</span>{%- endif -%}
+        <h2>{{ section.settings.heading | escape }}</h2>
+        {%- if section.settings.text != blank -%}
+          <p class="shop-sub"><svg class="sparkle" viewBox="0 0 24 24" aria-hidden="true"><use href="#ff-sparkle"/></svg> {{ section.settings.text | escape }} <svg class="sparkle flip" viewBox="0 0 24 24" aria-hidden="true"><use href="#ff-sparkle"/></svg></p>
+        {%- endif -%}
+      </div>
+
+      <ul class="foil-grid" role="list">
+        {%- for product in collection.products limit: section.settings.limit -%}
+          {%- assign variant = product.selected_or_first_available_variant -%}
+          <li class="foil-card{% unless product.available %} is-sold-out{% endunless %}">
+            <a class="foil-card__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+              {%- if product.featured_media -%}
+                {{ product.featured_media | image_url: width: 900 | image_tag: loading: 'lazy', widths: '300, 450, 600, 900', sizes: '(min-width: 900px) 340px, (min-width: 560px) 45vw, 90vw', alt: product.featured_media.alt | default: product.title }}
+              {%- else -%}
+                {{ 'product-1' | placeholder_svg_tag: 'foil-card__placeholder' }}
+              {%- endif -%}
+              {%- unless product.available -%}<span class="foil-card__badge">Sold out</span>{%- endunless -%}
+            </a>
+            <div class="foil-card__body">
+              <h3 class="foil-card__title"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+              <p class="foil-card__price">
+                {%- if product.price_varies -%}from {% endif -%}
+                {{ product.price | money }}
+                {%- if product.compare_at_price > product.price -%} <s>{{ product.compare_at_price | money }}</s>{%- endif -%}
+              </p>
+              {%- if product.available == false -%}
+                <button type="button" class="btn btn-sm" disabled>Sold out</button>
+              {%- elsif product.has_only_default_variant -%}
+                {%- form 'product', product, class: 'foil-card__form' -%}
+                  <input type="hidden" name="id" value="{{ variant.id }}">
+                  <button type="submit" name="add" class="btn btn-sm">Add to cart</button>
+                {%- endform -%}
+              {%- else -%}
+                <a class="btn btn-sm" href="{{ product.url }}">Choose options</a>
+              {%- endif -%}
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <div class="coming-soon center">
+        <h2>{{ section.settings.soon_heading_1 | escape }}{% if section.settings.soon_heading_2 != blank %}<br> {{ section.settings.soon_heading_2 | escape }}{% endif %}</h2>
+        {%- if section.settings.soon_text != blank -%}
+          <p><svg class="sparkle" viewBox="0 0 24 24" aria-hidden="true"><use href="#ff-sparkle"/></svg> {{ section.settings.soon_text | escape }} <svg class="sparkle flip" viewBox="0 0 24 24" aria-hidden="true"><use href="#ff-sparkle"/></svg></p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Foil Fam shop",
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Products in this collection show as cards. Add foils to the \"Shop\" collection in Products > Collections." },
+    { "type": "range", "id": "limit", "label": "Products to show", "min": 2, "max": 24, "step": 1, "default": 12 },
+    { "type": "text", "id": "eyebrow", "label": "Handwritten line", "default": "our first prints" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop the drop" },
+    { "type": "text", "id": "text", "label": "Sub line", "default": "Fresh foils, made with love" },
+    { "type": "header", "content": "Coming-soon box" },
+    { "type": "checkbox", "id": "coming_soon", "label": "Show coming-soon box instead of products", "default": false, "info": "The box also shows when the collection is empty." },
+    { "type": "text", "id": "soon_heading_1", "label": "Heading, line 1", "default": "Our first prints are" },
+    { "type": "text", "id": "soon_heading_2", "label": "Heading, line 2", "default": "almost here!" },
+    { "type": "text", "id": "soon_text", "label": "Sub line", "default": "Shop the drop New Year’s Day!" }
+  ],
+  "presets": [{ "name": "Foil Fam shop" }]
+}
+{% endschema %}
