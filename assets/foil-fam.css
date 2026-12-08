@@ -154,6 +154,50 @@ h2 em { font-style: normal; }
 }
 .coming-soon .sparkle { width: 1em; height: 1em; vertical-align: -0.1em; }
 
+/* ---------- Shop: product cards (brand cards like the how-to cards) ---------- */
+.shop .section-head { margin-bottom: clamp(36px, 5vw, 52px); }
+.shop .section-head h2 { font-size: clamp(32px, 4.6vw, 52px); }
+.shop-sub {
+  font-family: "Poiret One", var(--font-body); font-size: clamp(20px, 2.2vw, 28px); letter-spacing: 0.01em; line-height: 1.4;
+  color: var(--mauve-deep); margin-top: 14px; -webkit-text-stroke: 0.4px currentColor;
+}
+.shop-sub .sparkle { width: 1em; height: 1em; vertical-align: -0.1em; }
+.foil-grid { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 28px; max-width: 1100px; margin: 0 auto; }
+.foil-card {
+  flex: 0 1 calc((100% - 56px) / 3); min-width: 250px; max-width: 360px;
+  display: flex; flex-direction: column;
+  background: var(--white); border: 1px solid var(--petal); border-radius: var(--radius); overflow: hidden;
+  box-shadow: 0 24px 50px -36px color-mix(in srgb, var(--plum) 55%, transparent);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.foil-card:hover { transform: translateY(-3px); box-shadow: 0 30px 56px -34px color-mix(in srgb, var(--plum) 60%, transparent); }
+.foil-card__media {
+  position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden;
+  margin: 12px 12px 0; border-radius: calc(var(--radius) - 8px); background: var(--pearl-grad);
+}
+.foil-card__media img, .foil-card__media svg { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.foil-card__media::after { content: ""; position: absolute; inset: 0; background: var(--sheen); transform: translateX(-100%); transition: transform .9s ease; pointer-events: none; }
+.foil-card:hover .foil-card__media img { transform: scale(1.03); }
+.foil-card:hover .foil-card__media::after { transform: translateX(100%); }  /* foil shimmer on hover */
+.foil-card__badge {
+  position: absolute; top: 12px; left: 12px; z-index: 1;
+  background: var(--plum); color: var(--white); border-radius: 999px; padding: 4px 14px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+}
+.foil-card__body { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 22px 22px 26px; }
+.foil-card__title { font-size: clamp(22px, 2.2vw, 26px); }
+.foil-card__price {
+  font-family: "Poiret One", var(--font-body); font-size: 24px; line-height: 1.3; color: var(--mauve-deep);
+  -webkit-text-stroke: 0.4px currentColor; margin-bottom: 12px;
+}
+.foil-card__price s { font-size: 0.8em; opacity: 0.7; margin-left: 6px; }
+.foil-card__form { margin-top: auto; }
+.btn-sm { font-size: 17px; padding: 13px 30px; border: 0; cursor: pointer; }
+.foil-card .btn { margin-top: auto; }
+.btn[disabled] { background: var(--petal); color: var(--mauve-deep); box-shadow: none; cursor: not-allowed; transform: none; }
+.btn[disabled]::after { display: none; }
+.foil-card.is-sold-out .foil-card__media img { opacity: 0.75; }
+
 /* ---------- Feature photo: Foil Fam cards on foil (between the motto banner and the shop) ---------- */
 section.feature-photo { padding-bottom: 0; }  /* the shop section's top padding spaces it from the card below */
 .feature-photo img {
@@ -329,6 +373,13 @@ img.photo { display: block; width: 100%; height: auto; object-fit: cover; object
   .motto .wrap { gap: 8px; }
   .motto p { font-size: min(11px, 2.7vw); letter-spacing: 0.1em; white-space: nowrap; }  /* keep each banner on one line */
   .motto .cross { width: 11px; height: 22px; }
+  .foil-grid { gap: 16px; }
+  .foil-card { flex-basis: calc((100% - 16px) / 2); min-width: 0; }  /* two cards per row on phones */
+  .foil-card__media { margin: 8px 8px 0; }
+  .foil-card__body { padding: 14px 10px 18px; gap: 2px; }
+  .foil-card__title { font-size: min(20px, 4.6vw); }
+  .foil-card__price { font-size: 19px; margin-bottom: 8px; }
+  .foil-card .btn-sm { font-size: min(15px, 3.6vw); padding: 11px 16px; }
   .coming-soon { padding-left: 16px; padding-right: 16px; }
   .coming-soon h2 { font-size: 7.2vw; }
   .coming-soon p { font-size: 3.8vw; white-space: nowrap; }  /* keep the shop sub line on one line */
@@ -344,3 +395,28 @@ img.photo { display: block; width: 100%; height: auto; object-fit: cover; object
 /* Signup: Shopify's customer form, success / error line */
 .signup-form .signup-msg { flex: 1 1 100%; white-space: normal; margin: 0; padding: 12px 22px; text-align: center; color: var(--on-dark); font-family: var(--font-script); font-size: 20px; letter-spacing: 0.04em; }
 .signup .signup-form p.signup-msg { margin: 0; }
+
+/* ---------- Shop pages (Dawn's product + cart pages) in the brand type ---------- */
+/* Radii (pill buttons and inputs, 22px photos) come from Theme settings; these set the fonts. */
+.product__title h1, .product__title h2, .cart__warnings .cart__empty-text, main .title--primary {
+  font-family: var(--font-bubble); font-weight: 400; font-variation-settings: normal;
+  text-transform: uppercase; letter-spacing: 0.01em; line-height: 1.05; color: var(--plum);
+}
+.product__title h1 { font-size: clamp(36px, 4.4vw, 54px); }
+main .title--primary { font-size: clamp(32px, 4vw, 46px); }
+.product .price .price-item, .cart-item__price-wrapper .price, .totals__total-value {
+  font-family: "Poiret One", var(--font-body); font-size: 26px; letter-spacing: 0.01em; color: var(--mauve-deep);
+  -webkit-text-stroke: 0.4px currentColor;
+}
+.product .price .price-item { font-size: 30px; }
+.cart-item__name { font-family: var(--font-bubble); font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em; font-size: 20px; color: var(--plum); text-decoration: none; }
+.cart-item__name:hover { text-decoration: underline; text-underline-offset: 4px; }
+.product-form__submit, .cart__checkout-button, .cart__empty-text + .button, main .button--primary {
+  font-family: var(--font-bubble); font-weight: 400; font-size: 19px; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.product-form__submit.button--secondary { --color-button: 90,63,49; --color-button-text: 247,234,225; }  /* solid brown "Add to cart" like the homepage buttons */
+.product__description, .product__description p { font-family: var(--font-script); font-size: 20px; letter-spacing: 0.04em; line-height: 1.5; color: var(--mauve-deep); }
+.product__media-item img, .cart-item__image { border-radius: calc(var(--radius) - 8px); }
+.quantity__input { font-family: var(--font-body); font-weight: 600; }
+.product .form__label, .cart-items th, .totals__total { font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; font-size: 13px; color: var(--mauve-deep); }
+.totals__total { font-size: 15px; }
