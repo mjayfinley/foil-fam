@@ -4,7 +4,7 @@ name: Sync theme to Shopify
 on:
   push:
     branches: [main]
-    paths: ["theme/**"]
+    paths: ["theme/**", ".github/scripts/theme-sync.sh", ".github/workflows/theme-to-shopify.yml"]
   workflow_dispatch:
 
 permissions:
