@@ -26,7 +26,8 @@
     "shop": {
       "type": "ff-shop",
       "settings": {
-        "collection": "shop"
+        "collection": "shop",
+        "text": "Cute foils, made with love"
       }
     },
     "photos": {
