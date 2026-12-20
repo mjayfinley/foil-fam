@@ -11,7 +11,10 @@
   "sections": {
     "hero": {
       "type": "ff-hero",
-      "settings": {}
+      "settings": {
+        "motto": "Faith based • Family owned • Fun foils",
+        "image_alt": "Hali and Lauryn seated together, holding a box of Foil Fam foils"
+      }
     },
     "motto": {
       "type": "ff-banner",
@@ -21,18 +24,35 @@
     },
     "feature_photo": {
       "type": "ff-feature-photo",
-      "settings": {}
+      "settings": {
+        "image_alt": "Foil Fam cards scattered across sheets of silver foil"
+      }
     },
     "shop": {
       "type": "ff-shop",
       "settings": {
         "collection": "shop",
-        "text": "Cute foils, made with love"
+        "limit": 12,
+        "eyebrow": "our first prints",
+        "heading": "Shop the drop",
+        "text": "Cute foils, made with love",
+        "coming_soon": false,
+        "soon_heading_1": "Our first prints are",
+        "soon_heading_2": "almost here!",
+        "soon_text": "Shop the drop New Year’s Day!"
       }
     },
     "photos": {
       "type": "ff-photo-pair",
-      "settings": {}
+      "settings": {
+        "shape": "landscape",
+        "alt_1": "",
+        "position_1": "center 50%",
+        "asset_1": "",
+        "alt_2": "",
+        "position_2": "center 50%",
+        "asset_2": ""
+      }
     },
     "tagline": {
       "type": "ff-banner",
@@ -48,7 +68,10 @@
           "settings": {
             "icon": "box",
             "title": "Shipping",
-            "text": "Wrapped with love & shipped right to your door."
+            "text": "Wrapped with love & shipped right to your door.",
+            "address": "",
+            "phones": "",
+            "note": ""
           }
         },
         "way-pickup": {
@@ -58,7 +81,8 @@
             "title": "Local Salon Pickup",
             "text": "Contact us first!",
             "address": "7111 FM 2920, Suite 207\nSpring, TX 77379",
-            "phones": "Hali • (832) 296-3751\nLauryn • (832) 585-6652"
+            "phones": "Hali • (832) 296-3751\nLauryn • (832) 585-6652",
+            "note": ""
           }
         },
         "way-delivery": {
@@ -67,6 +91,8 @@
             "icon": "truck",
             "title": "Weekly Local Delivery",
             "text": "Tuesdays to Spring, Tomball & The Woodlands.",
+            "address": "",
+            "phones": "",
             "note": "$5 delivery fee on orders under $50"
           }
         }
@@ -76,11 +102,20 @@
         "way-pickup",
         "way-delivery"
       ],
-      "settings": {}
+      "settings": {
+        "script": "made easy",
+        "heading": "How to get your foils"
+      }
     },
     "signup": {
       "type": "ff-signup",
-      "settings": {}
+      "settings": {
+        "script": "join the fam",
+        "heading": "Be the first to know",
+        "text": "early access, print reveals, specials & updates",
+        "button": "Notify Me",
+        "success": "You’re in the fam! Watch your inbox for the drop."
+      }
     }
   },
   "order": [
