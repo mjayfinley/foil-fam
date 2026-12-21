@@ -10,6 +10,7 @@
 {
   "current": {
     "logo_width": 90,
+    "favicon": "shopify://shop_images/foil-fam-logo-stacked-cream.png",
     "type_header_font": "nunito_sans_n6",
     "heading_scale": 100,
     "type_body_font": "nunito_sans_n4",
@@ -141,6 +142,7 @@
         }
       }
     },
+    "content_for_index": [],
     "blocks": {
       "10653092989201779468": {
         "type": "shopify://apps/managed-markets/blocks/adaptive_pricing_banner/01a04a8f-9b00-7a7d-a048-ecae6789cdfc",
@@ -151,34 +153,34 @@
     "color_schemes": {
       "scheme-1": {
         "settings": {
-          "background": "#E4CCC0",
+          "background": "#e4ccc0",
           "background_gradient": "",
-          "text": "#17120F",
-          "button": "#5A3F31",
-          "button_label": "#F7EAE1",
-          "secondary_button_label": "#5A3F31",
-          "shadow": "#17120F"
+          "text": "#17120f",
+          "button": "#5a3f31",
+          "button_label": "#f7eae1",
+          "secondary_button_label": "#5a3f31",
+          "shadow": "#17120f"
         }
       },
       "scheme-2": {
         "settings": {
-          "background": "#EDD9CF",
+          "background": "#edd9cf",
           "background_gradient": "",
-          "text": "#17120F",
-          "button": "#5A3F31",
-          "button_label": "#F7EAE1",
-          "secondary_button_label": "#5A3F31",
-          "shadow": "#17120F"
+          "text": "#17120f",
+          "button": "#5a3f31",
+          "button_label": "#f7eae1",
+          "secondary_button_label": "#5a3f31",
+          "shadow": "#17120f"
         }
       },
       "scheme-3": {
         "settings": {
           "background": "#242833",
           "background_gradient": "",
-          "text": "#FFFFFF",
-          "button": "#FFFFFF",
+          "text": "#ffffff",
+          "button": "#ffffff",
           "button_label": "#000000",
-          "secondary_button_label": "#FFFFFF",
+          "secondary_button_label": "#ffffff",
           "shadow": "#121212"
         }
       },
@@ -186,21 +188,21 @@
         "settings": {
           "background": "#121212",
           "background_gradient": "",
-          "text": "#FFFFFF",
-          "button": "#FFFFFF",
+          "text": "#ffffff",
+          "button": "#ffffff",
           "button_label": "#121212",
-          "secondary_button_label": "#FFFFFF",
+          "secondary_button_label": "#ffffff",
           "shadow": "#121212"
         }
       },
       "scheme-5": {
         "settings": {
-          "background": "#334FB4",
+          "background": "#334fb4",
           "background_gradient": "",
-          "text": "#FFFFFF",
-          "button": "#FFFFFF",
-          "button_label": "#334FB4",
-          "secondary_button_label": "#FFFFFF",
+          "text": "#ffffff",
+          "button": "#ffffff",
+          "button_label": "#334fb4",
+          "secondary_button_label": "#ffffff",
           "shadow": "#121212"
         }
       }
