@@ -1,0 +1,51 @@
+{%- comment -%}
+  Organization + WebSite structured data (schema.org JSON-LD) for Google.
+  Dawn ships this inside its stock header section; we use ff-header instead, so it lives here and
+  is rendered on every page from layout/theme.liquid.
+    name     - the store name (Settings > Store details)
+    logo     - the theme-settings logo if one is set, otherwise the stacked Foil Fam logo asset
+    sameAs   - the social links from Theme settings > Social media, plus Instagram and TikTok
+               (the same defaults the footer falls back to)
+{%- endcomment -%}
+{%- liquid
+  assign site_url = request.origin | append: '/'
+  if settings.logo != blank
+    assign logo_url = settings.logo | image_url: width: 600 | prepend: 'https:'
+  else
+    assign logo_url = 'foil-fam-logo-stacked.png' | asset_url | prepend: 'https:'
+  endif
+
+  assign instagram = settings.social_instagram_link | default: 'https://www.instagram.com/foil.fam/'
+  assign tiktok = settings.social_tiktok_link | default: 'https://www.tiktok.com/@foil.fam'
+  assign social = instagram | append: '|' | append: tiktok
+  assign others = 'social_facebook_link,social_pinterest_link,social_youtube_link,social_twitter_link,social_snapchat_link,social_tumblr_link,social_vimeo_link' | split: ','
+  for key in others
+    if settings[key] != blank
+      assign social = social | append: '|' | append: settings[key]
+    endif
+  endfor
+  assign same_as = social | split: '|' | uniq
+-%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": {{ site_url | append: '#organization' | json }},
+    "name": {{ shop.name | json }},
+    "url": {{ site_url | json }},
+    "logo": {{ logo_url | json }},
+    "sameAs": {{ same_as | json }}
+  }
+</script>
+{%- if request.page_type == 'index' -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": {{ site_url | append: '#website' | json }},
+      "name": {{ shop.name | json }},
+      "url": {{ site_url | json }},
+      "publisher": { "@id": {{ site_url | append: '#organization' | json }} }
+    }
+  </script>
+{%- endif -%}
