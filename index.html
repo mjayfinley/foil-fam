@@ -215,6 +215,11 @@
   img.photo { display: block; width: 100%; height: auto; object-fit: cover; object-position: center 35%; background: var(--petal); }
   .photo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   .photo-pair .photo { aspect-ratio: 4 / 3; }
+  .photo-pair-head { margin-bottom: clamp(24px, 3.5vw, 36px); }
+  .photo-pair-head h2 { font-size: clamp(26px, 4.2vw, 48px); white-space: nowrap; }
+  .photo-pair-head .sparkle { width: 0.6em; height: 0.6em; vertical-align: 0.05em; }
+  .photo-pair.print { max-width: 760px; }
+  .photo-pair.print .photo { aspect-ratio: 2 / 3; }
 
   /* ---------- About ---------- */
   .about { background: var(--pearl-grad); overflow: hidden; }
@@ -351,6 +356,8 @@
     nav ul { gap: 4px 20px; justify-content: center; }
     nav a { font-size: 12px; }
     .photo-pair { grid-template-columns: 1fr; }
+    .photo-pair.print { grid-template-columns: 1fr 1fr; gap: 14px; }
+    .photo-pair-head h2 { font-size: 6.6vw; }
     .feature-photo img { aspect-ratio: 4 / 5; }
     .motto .wrap { gap: 8px; }
     .motto p { font-size: min(11px, 2.7vw); letter-spacing: 0.1em; white-space: nowrap; }  /* keep each banner on one line */
@@ -425,9 +432,13 @@
 
   <!-- MARKETING PHOTOS -->
   <section>
-    <div class="wrap photo-pair">
-      <div class="photo"><span>Marketing photo</span></div>
-      <div class="photo"><span>Marketing photo</span></div>
+    <div class="wrap center photo-pair-head">
+      <span class="script">your next fav foils</span>
+      <h2><svg class="sparkle" viewBox="0 0 24 24" aria-hidden="true"><use href="#ff-sparkle"/></svg> Drop February 1st <svg class="sparkle flip" viewBox="0 0 24 24" aria-hidden="true"><use href="#ff-sparkle"/></svg></h2>
+    </div>
+    <div class="wrap photo-pair print">
+      <img class="photo" src="images/print-pink-boots.png" alt="Sneak peek of an upcoming pink foil print">
+      <img class="photo" src="images/print-cream-dots.png" alt="Sneak peek of an upcoming cream foil print">
     </div>
   </section>
 
