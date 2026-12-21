@@ -32,7 +32,15 @@
     },
     "photos": {
       "type": "ff-photo-pair",
-      "settings": {}
+      "settings": {
+        "eyebrow": "your next fav foils",
+        "heading": "Drop February 1st",
+        "shape": "print",
+        "asset_1": "print-pink-boots.png",
+        "alt_1": "Sneak peek of an upcoming pink foil print",
+        "asset_2": "print-cream-dots.png",
+        "alt_2": "Sneak peek of an upcoming cream foil print"
+      }
     },
     "tagline": {
       "type": "ff-banner",
