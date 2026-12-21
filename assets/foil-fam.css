@@ -220,6 +220,13 @@ img.photo { display: block; width: 100%; height: auto; object-fit: cover; object
 .photo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .photo-pair .photo { aspect-ratio: 4 / 3; }
 .photo-pair.portrait .photo { aspect-ratio: 4 / 5; }  /* tall photos (About page) keep the people in frame */
+/* Upcoming prints (blurred teasers): heading above, two 2:3 swatches kept small */
+.photo-pair-head { margin-bottom: clamp(24px, 3.5vw, 36px); }
+.photo-pair-head .script { text-transform: lowercase; }
+.photo-pair-head h2 { font-size: clamp(26px, 4.2vw, 48px); white-space: nowrap; }
+.photo-pair-head .sparkle { width: 0.6em; height: 0.6em; vertical-align: 0.05em; }
+.photo-pair.print { max-width: 760px; }
+.photo-pair.print .photo { aspect-ratio: 2 / 3; }
 
 /* ---------- About ---------- */
 .about { background: var(--pearl-grad); overflow: hidden; }
@@ -369,6 +376,8 @@ img.photo { display: block; width: 100%; height: auto; object-fit: cover; object
   .ff-header nav ul { gap: 4px 20px; justify-content: center; }
   .ff-header nav a { font-size: 12px; }
   .photo-pair { grid-template-columns: 1fr; }
+  .photo-pair.print { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .photo-pair-head h2 { font-size: 6.6vw; }
   .feature-photo img { aspect-ratio: 4 / 5; }
   .motto .wrap { gap: 8px; }
   .motto p { font-size: min(11px, 2.7vw); letter-spacing: 0.1em; white-space: nowrap; }  /* keep each banner on one line */

@@ -1,6 +1,14 @@
-{%- comment -%} Two marketing photos side by side (stacked on phones). {%- endcomment -%}
+{%- comment -%} Two marketing photos side by side (stacked on phones), with an optional heading above. {%- endcomment -%}
 <section class="ff">
-  <div class="wrap photo-pair{% if section.settings.shape == 'portrait' %} portrait{% endif %}">
+  {%- if section.settings.eyebrow != blank or section.settings.heading != blank -%}
+    <div class="wrap center photo-pair-head">
+      {%- if section.settings.eyebrow != blank -%}<span class="script">{{ section.settings.eyebrow | escape }}</span>{%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2><svg class="sparkle" viewBox="0 0 24 24" aria-hidden="true"><use href="#ff-sparkle"/></svg> {{ section.settings.heading | escape }} <svg class="sparkle flip" viewBox="0 0 24 24" aria-hidden="true"><use href="#ff-sparkle"/></svg></h2>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+  <div class="wrap photo-pair{% if section.settings.shape != 'landscape' %} {{ section.settings.shape }}{% endif %}">
     {%- for i in (1..2) -%}
       {%- assign key = 'image_' | append: i -%}
       {%- assign img = section.settings[key] -%}
@@ -29,9 +37,12 @@
 {
   "name": "Foil Fam photo pair",
   "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small line above heading", "info": "Handwritten. Leave both blank for no heading." },
+    { "type": "text", "id": "heading", "label": "Heading" },
     { "type": "select", "id": "shape", "label": "Photo shape", "default": "landscape", "options": [
       { "value": "landscape", "label": "Wide (4:3)" },
-      { "value": "portrait", "label": "Tall (4:5)" }
+      { "value": "portrait", "label": "Tall (4:5)" },
+      { "value": "print", "label": "Print (2:3, side by side on phones too)" }
     ] },
     { "type": "header", "content": "Photo 1" },
     { "type": "image_picker", "id": "image_1", "label": "Photo 1" },
