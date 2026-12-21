@@ -1,6 +1,12 @@
 {%- comment -%} Two marketing photos side by side (stacked on phones), with an optional heading above. {%- endcomment -%}
-<section class="ff">
-  {%- if section.settings.eyebrow != blank or section.settings.heading != blank -%}
+{%- liquid
+  assign has_head = false
+  if section.settings.eyebrow != blank or section.settings.heading != blank
+    assign has_head = true
+  endif
+-%}
+<section class="ff{% if has_head %} photo-pair-headed{% endif %}">
+  {%- if has_head -%}
     <div class="wrap center photo-pair-head">
       {%- if section.settings.eyebrow != blank -%}<span class="script">{{ section.settings.eyebrow | escape }}</span>{%- endif -%}
       {%- if section.settings.heading != blank -%}
