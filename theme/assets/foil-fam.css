@@ -221,6 +221,7 @@ img.photo { display: block; width: 100%; height: auto; object-fit: cover; object
 .photo-pair .photo { aspect-ratio: 4 / 3; }
 .photo-pair.portrait .photo { aspect-ratio: 4 / 5; }  /* tall photos (About page) keep the people in frame */
 /* Upcoming prints (blurred teasers): heading above, two 2:3 swatches kept small */
+section.photo-pair-headed { padding-top: clamp(24px, 4vw, 48px); }  /* sits under the shop, whose bottom padding already spaces it */
 .photo-pair-head { margin-bottom: clamp(24px, 3.5vw, 36px); }
 .photo-pair-head .script { text-transform: lowercase; }
 .photo-pair-head h2 { font-size: clamp(26px, 4.2vw, 48px); white-space: nowrap; }
