@@ -1,9 +1,12 @@
-# shopify-live -> main: when the Shopify theme editor commits to shopify-live, merge it into main's theme/.
+# shopify-live -> main: merge the Shopify theme editor's commits on shopify-live into main's theme/.
+# Runs daily at midnight Central (06:00 UTC; 11pm during daylight saving time), and on demand.
+# A push trigger on shopify-live can't work: GitHub only runs push workflows whose file is
+# on the pushed branch, and shopify-live holds only the theme, so this runs from main on a schedule.
 name: Sync Shopify editor changes to main
 
 on:
-  push:
-    branches: [shopify-live]
+  schedule:
+    - cron: "0 6 * * *"
   workflow_dispatch:
 
 permissions:
